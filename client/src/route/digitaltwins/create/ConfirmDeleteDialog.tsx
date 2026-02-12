@@ -7,6 +7,8 @@ import {
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from 'store/store';
 import { defaultFiles } from 'model/backend/gitlab/digitalTwinConfig/constants';
+import { FileState } from 'model/backend/interfaces/sharedInterfaces';
+import { UnknownAction } from 'redux';
 
 interface ConfirmDeleteDialogProps {
   open: boolean;
@@ -32,9 +34,9 @@ const resetFormState = (
 
 // Helper to add missing default files
 const addMissingDefaultFiles = (
-  files: any[],
-  dispatch: any,
-) => {
+  files: FileState[],
+  dispatch: Dispatch<UnknownAction>,
+) => {  
   defaultFiles.forEach((file) => {
     const fileExists = files.some(
       (f) => f.name === file.name && f.isNew === true,

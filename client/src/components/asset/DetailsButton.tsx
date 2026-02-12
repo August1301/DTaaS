@@ -6,6 +6,7 @@ import LibraryAsset from 'model/backend/libraryAsset';
 import { createDigitalTwinFromData } from 'model/backend/util/digitalTwinAdapter';
 import { selectDigitalTwinByName } from 'store/selectors/digitalTwin.selectors';
 import { getAuthority } from 'util/envUtil';
+import { DigitalTwinData } from 'model/backend/state/digitalTwin.slice';
 
 interface DialogButtonProps {
   assetName: string;
@@ -26,7 +27,7 @@ const handleLibraryAssetClick = async (
 
 // Handle digital twin details display  
 const handleDigitalTwinClick = async (
-  digitalTwinData: any,
+  digitalTwinData: DigitalTwinData | LibraryAsset,
   assetName: string,
   setShowDetails: Dispatch<SetStateAction<boolean>>,
 ) => {
