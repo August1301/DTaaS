@@ -36,7 +36,7 @@ const resetFormState = (
 const addMissingDefaultFiles = (
   files: FileState[],
   dispatch: Dispatch<UnknownAction>,
-) => {  
+) => {
   defaultFiles.forEach((file) => {
     const fileExists = files.some(
       (f) => f.name === file.name && f.isNew === true,
@@ -66,7 +66,12 @@ const ConfirmDeleteDialog: React.FC<ConfirmDeleteDialogProps> = ({
   const files = useSelector((state: RootState) => state.files);
 
   const handleConfirmCancel = () => {
-    resetFormState(setFileName, setFileContent, setFileType, setNewDigitalTwinName);
+    resetFormState(
+      setFileName,
+      setFileContent,
+      setFileType,
+      setNewDigitalTwinName,
+    );
     dispatch(removeAllCreationFiles());
     addMissingDefaultFiles(files, dispatch);
     setOpenConfirmDeleteDialog(false);

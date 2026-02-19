@@ -25,14 +25,14 @@ const handleLibraryAssetClick = async (
   setShowDetails(true);
 };
 
-// Handle digital twin details display  
+// Handle digital twin details display
 const handleDigitalTwinClick = async (
   digitalTwinData: DigitalTwinData | LibraryAsset,
   assetName: string,
   setShowDetails: Dispatch<SetStateAction<boolean>>,
 ) => {
   if (!('DTName' in digitalTwinData)) return;
-  
+
   const digitalTwinInstance = await createDigitalTwinFromData(
     digitalTwinData,
     assetName,
